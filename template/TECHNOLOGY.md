@@ -21,7 +21,8 @@ File: `src/three/officeScene.ts` (class `OfficeScene`).
   directional "sun" with shadows. Everything is a `Mesh` built from
   `BoxGeometry`, `CylinderGeometry`, `SphereGeometry` or `PlaneGeometry`
   with `MeshStandardMaterial` — low-poly, Roblox-to-GTA-lite style.
-- **Ground:** one large dark-green plane (`0x36473a`, 110 × 80).
+- **Ground:** one large dark-green plane (`0x36473a`, 140 × 100, widened after the second, zoomed-out screenshot so the whole plot fits).
+- **Default camera:** isometric at ~(30, 34, 30), target (4, 0, 0) — the zoomed-out view from the second screenshot. Roads form a full loop/cross around the site (top, left, right, bottom), with a white car on the right road and a Gojek rider at the bottom-centre intersection. The Mess has a large flat tan/orange roof area over its south-east part.
   Buildings sit on it as cream floor planes (`0xf5efe3`).
 - **People:** `makePerson()` — a torso box (shirt colour), a head box,
   a hair box, optional black-glasses strip (Ahmad / CEO) or hijab box

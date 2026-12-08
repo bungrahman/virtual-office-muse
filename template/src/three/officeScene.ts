@@ -151,7 +151,7 @@ function makeTree(x: number, z: number): THREE.Group {
 interface TrafficVehicle {
   group: THREE.Group
   speed: number
-  axis: 'x'
+  axis: 'x' | 'z'
   min: number
   max: number
 }
@@ -173,8 +173,10 @@ export class OfficeScene {
   private raycaster = new THREE.Raycaster()
   private pointer = new THREE.Vector2()
   private clickTargets: THREE.Object3D[] = []
-  private homeCamPos = new THREE.Vector3(20, 24, 20)
-  private homeTarget = new THREE.Vector3(2, 0, -1)
+  // Zoomed-out default from the second (08:47) screenshot: the whole
+  // plot fits in frame, not just the office.
+  private homeCamPos = new THREE.Vector3(30, 34, 30)
+  private homeTarget = new THREE.Vector3(4, 0, 0)
 
   constructor(container: HTMLElement, private cb: SceneCallbacks) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true })
@@ -190,17 +192,17 @@ export class OfficeScene {
     this.controls.enableDamping = true
     this.controls.maxPolarAngle = Math.PI / 2.4
     this.controls.minDistance = 8
-    this.controls.maxDistance = 60
+    this.controls.maxDistance = 90
 
     this.scene.add(new THREE.HemisphereLight(0xffffff, 0x3a4a3f, 1.1))
     const sun = new THREE.DirectionalLight(0xfff2d9, 1.6)
     sun.position.set(18, 28, 10)
     sun.castShadow = true
     sun.shadow.mapSize.set(2048, 2048)
-    sun.shadow.camera.left = -35
-    sun.shadow.camera.right = 35
-    sun.shadow.camera.top = 35
-    sun.shadow.camera.bottom = -35
+    sun.shadow.camera.left = -45
+    sun.shadow.camera.right = 45
+    sun.shadow.camera.top = 45
+    sun.shadow.camera.bottom = -45
     this.scene.add(sun)
 
     this.buildWorld()
@@ -260,9 +262,9 @@ export class OfficeScene {
   private buildWorld() {
     const s = this.scene
 
-    // Dark-green ground, like the screenshot.
+    // Dark-green ground, widened so the whole plot fits (second screenshot).
     const ground = new THREE.Mesh(
-      new THREE.PlaneGeometry(110, 80),
+      new THREE.PlaneGeometry(140, 100),
       new THREE.MeshStandardMaterial({ color: GROUND_GREEN, roughness: 1 }),
     )
     ground.rotation.x = -Math.PI / 2
@@ -296,21 +298,47 @@ export class OfficeScene {
     roadV.position.set(-18, 0.01, 2)
     roadV.receiveShadow = true
     s.add(roadV)
+    // Vertical road down the right side (second screenshot: full loop).
+    const roadR = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 38), roadMat)
+    roadR.rotation.x = -Math.PI / 2
+    roadR.position.set(28, 0.01, 2)
+    roadR.receiveShadow = true
+    s.add(roadR)
+    // Horizontal road across the bottom of the plot (full loop).
+    const roadB = new THREE.Mesh(new THREE.PlaneGeometry(50, 4.2), roadMat)
+    roadB.rotation.x = -Math.PI / 2
+    roadB.position.set(5, 0.01, 14)
+    roadB.receiveShadow = true
+    s.add(roadB)
 
     // Yellow dashed centre lines (InstancedMesh, as in TECHNOLOGY.md).
     const dashGeo = new THREE.BoxGeometry(1.1, 0.02, 0.18)
     const dashMat = new THREE.MeshStandardMaterial({ color: 0xf2c531 })
-    const dashes = new THREE.InstancedMesh(dashGeo, dashMat, 40)
+    const dashes = new THREE.InstancedMesh(dashGeo, dashMat, 80)
     const m = new THREE.Matrix4()
     let i = 0
     for (let x = -26; x <= 32; x += 3) {
+      if (i >= 80) break
+      m.makeRotationY(0)
       m.setPosition(x, 0.03, -12)
       dashes.setMatrixAt(i++, m)
     }
+    for (let x = -18; x <= 28; x += 3) {
+      if (i >= 80) break
+      m.makeRotationY(0)
+      m.setPosition(x, 0.03, 14)
+      dashes.setMatrixAt(i++, m)
+    }
     for (let z = -14; z <= 16; z += 3) {
-      if (i >= 40) break
+      if (i >= 80) break
       m.makeRotationY(Math.PI / 2)
       m.setPosition(-18, 0.03, z)
+      dashes.setMatrixAt(i++, m)
+    }
+    for (let z = -14; z <= 16; z += 3) {
+      if (i >= 80) break
+      m.makeRotationY(Math.PI / 2)
+      m.setPosition(28, 0.03, z)
       dashes.setMatrixAt(i++, m)
     }
     dashes.count = i
@@ -322,6 +350,13 @@ export class OfficeScene {
       const stripe = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.45), stripeMat)
       stripe.rotation.x = -Math.PI / 2
       stripe.position.set(-18, 0.03, -5 + k * 0.8)
+      s.add(stripe)
+    }
+    // X crosswalk marking at the bottom intersection (second screenshot).
+    for (let k = 0; k < 6; k++) {
+      const stripe = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.45), stripeMat)
+      stripe.rotation.x = -Math.PI / 2
+      stripe.position.set(5 + k * 0.8 - 2, 0.03, 14)
       s.add(stripe)
     }
   }
@@ -421,6 +456,9 @@ export class OfficeScene {
       g.add(box(1.0, 0.15, 0.4, 0xffffff, 0, 0.45, -0.85))
       s.add(g)
     }
+    // Large flat tan/orange roof area over the south-east part of the
+    // Mess (second screenshot, zoomed-out view).
+    s.add(box(6.5, 0.12, 5.5, 0xd9a05b, 20, 0.08, 6.5))
     // Teal sofa + TV in the Mess lounge.
     s.add(box(2.2, 0.5, 0.9, 0x2a7f6f, 13.5, 0.45, 6))
     s.add(box(2.2, 0.7, 0.25, 0x2a7f6f, 13.5, 0.9, 6.4))
@@ -496,11 +534,20 @@ export class OfficeScene {
     const car = makeCar(0xf2f2f2)
     car.position.set(20, 0, -13.4)
     car.rotation.y = Math.PI / 2
-    this.scene.add(r1, r2, car)
+    // White car on the right-side road (second screenshot), travelling
+    // along z with endpoint looping.
+    const carR = makeCar(0xf2f2f2)
+    carR.position.set(28, 0, -8)
+    // Gojek rider at the bottom-centre intersection (second screenshot).
+    const r3 = mkRider()
+    r3.position.set(-8, 0, 14)
+    this.scene.add(r1, r2, car, carR, r3)
     this.traffic = [
       { group: r1, speed: 3.2, axis: 'x', min: -26, max: 32 },
       { group: r2, speed: -2.6, axis: 'x', min: -26, max: 32 },
       { group: car, speed: -4, axis: 'x', min: -26, max: 32 },
+      { group: carR, speed: 3.5, axis: 'z', min: -14, max: 16 },
+      { group: r3, speed: 3.0, axis: 'x', min: -18, max: 28 },
     ]
   }
 
@@ -564,9 +611,15 @@ export class OfficeScene {
 
     // Traffic: endpoint looping — leave at one end, respawn at the other.
     for (const v of this.traffic) {
-      v.group.position.x += v.speed * dt
-      if (v.speed > 0 && v.group.position.x > v.max) v.group.position.x = v.min
-      if (v.speed < 0 && v.group.position.x < v.min) v.group.position.x = v.max
+      if (v.axis === 'z') {
+        v.group.position.z += v.speed * dt
+        if (v.speed > 0 && v.group.position.z > v.max) v.group.position.z = v.min
+        if (v.speed < 0 && v.group.position.z < v.min) v.group.position.z = v.max
+      } else {
+        v.group.position.x += v.speed * dt
+        if (v.speed > 0 && v.group.position.x > v.max) v.group.position.x = v.min
+        if (v.speed < 0 && v.group.position.x < v.min) v.group.position.x = v.max
+      }
     }
 
     // CEO movement in Jelajah mode (WASD, camera-relative, no moonwalk:
