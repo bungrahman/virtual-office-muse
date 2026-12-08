@@ -23,6 +23,20 @@ Read the full skill for the complete spec, guardrails, server-action inventory, 
 
 Want the office to look like the reference, not just work like it? There is a standalone, runnable template in [`template/`](template/) — Vite + React + TypeScript + Three.js, built fresh from the reference screenshot. It recreates the isometric office + Mess + parking + roads look, with WASD Jelajah, employee click-to-chat, and a placeholder RENCANA approval card. See [`template/README.md`](template/README.md) for how to run it and [`template/TECHNOLOGY.md`](template/TECHNOLOGY.md) for the technology behind it. No credentials are needed to run it; posting and AI reasoning are placeholders you fill in yourself.
 
+## Lihat dulu — cuplikan kantornya
+
+Rekaman layar kantor referensi di Mode Jelajah: Ahmad (CEO) jalan keliling Area Kerja, lalu nyetir mobil putih di jalan keliling kantor, Gojek lewat di zebra cross, dan panel detail karyawan + chat.
+
+<video src="https://raw.githubusercontent.com/bungrahman/virtual-office-muse/main/docs/preview/jelajah-driving.mp4" controls width="100%"></video>
+
+[▶ Tonton cuplikan Jelajah — nyetir keliling kantor (16 detik, MP4)](docs/preview/jelajah-driving.mp4)
+
+| Area Kerja, close-up | Tampilan jauh seluruh plot | Panel detail karyawan |
+| --- | --- | --- |
+| ![Area Kerja, close-up](docs/preview/office-closeup.jpg) | ![Tampilan jauh seluruh plot](docs/preview/office-wide.jpg) | ![Panel detail karyawan](docs/preview/employee-detail.jpg) |
+
+Cuplikan di atas adalah rekaman kantor referensi, bukan hasil render template — template di [`template/`](template/) adalah kode baru yang meniru tampilan dan alur kerjanya.
+
 ## Use it
 
 1. Copy this repo's skill into your Muse skills folder, or paste the starter prompt below to your Muse.
