@@ -1,0 +1,53 @@
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #2e3d33; color: #1c1c1c; }
+button { cursor: pointer; font: inherit; }
+input, textarea, select { font: inherit; }
+
+.app { display: grid; grid-template-rows: 56px 1fr; grid-template-columns: 56px 1fr; height: 100vh; background: #fff; }
+.topbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 0 14px; border-bottom: 1px solid #e5e5e5; background: #fff; }
+.topbar h1 { font-size: 18px; margin: 0; }
+.topbar-note { color: #666; font-size: 13px; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: #e8a33d; color: #fff; display: grid; place-items: center; font-weight: 800; }
+
+.sidebar { background: #fff; border-right: 1px solid #e5e5e5; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 0; }
+.side-btn { width: 36px; height: 36px; border: 1px solid #ddd; border-radius: 8px; background: #fff; font-weight: 700; }
+
+.scene-area { position: relative; overflow: hidden; background: #36473a; }
+.canvas-wrap { position: absolute; inset: 0; }
+.canvas-wrap canvas { display: block; width: 100%; height: 100%; }
+
+.clock-card { position: absolute; top: 14px; left: 14px; background: rgba(20, 20, 20, 0.88); color: #fff; border-radius: 12px; padding: 10px 14px; max-width: 320px; }
+.clock-card strong { font-size: 22px; }
+.clock-card strong span { font-size: 13px; font-weight: 400; }
+.clock-card div { font-size: 13px; opacity: 0.9; margin-top: 4px; }
+
+.top-controls { position: absolute; top: 14px; right: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.top-controls button, .top-controls select { background: rgba(20, 20, 20, 0.88); color: #fff; border: 0; border-radius: 8px; padding: 8px 12px; }
+.top-controls button.active { background: #d9a521; color: #1c1c1c; }
+.explore-hint { background: rgba(20, 20, 20, 0.88); color: #fff; border-radius: 8px; padding: 8px 12px; font-size: 13px; max-width: 280px; }
+
+.panel { position: absolute; right: 14px; top: 150px; width: min(420px, 90%); max-height: 60%; overflow: auto; background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35); }
+.panel h2 { margin: 0 0 8px; font-size: 17px; }
+.panel-close { position: absolute; top: 8px; right: 8px; border: 0; background: transparent; font-size: 16px; }
+.muted { color: #666; font-size: 13px; }
+.row { display: flex; gap: 8px; margin-top: 10px; }
+.row input, .row textarea, .panel textarea { flex: 1; }
+.panel input, .panel textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 8px; }
+.panel button { background: #1c1c1c; color: #fff; border: 0; border-radius: 8px; padding: 8px 12px; }
+.panel button:disabled { opacity: 0.5; }
+.chat-log { background: #f6f6f6; border-radius: 8px; padding: 10px; min-height: 80px; }
+
+.dock { position: absolute; left: 14px; bottom: 56px; display: flex; flex-wrap: wrap; gap: 8px; }
+.dock button { background: rgba(20, 20, 20, 0.88); color: #fff; border: 0; border-radius: 999px; padding: 8px 14px; }
+.dock button.active { background: #d9a521; color: #1c1c1c; }
+
+.chips { position: absolute; left: 14px; right: 14px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { background: rgba(20, 20, 20, 0.88); color: #fff; border: 0; border-radius: 999px; padding: 7px 12px; display: flex; align-items: center; gap: 6px; }
+.chips button.active { background: #d9a521; color: #1c1c1c; }
+.chips .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--chip, #999); display: inline-block; }
+
+@media (max-width: 700px) {
+  .clock-card { max-width: 220px; }
+  .panel { top: 120px; }
+}

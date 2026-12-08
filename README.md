@@ -19,6 +19,10 @@ Read the full skill for the complete spec, guardrails, server-action inventory, 
 
 - [`virtual_office_core/SKILL.md`](virtual_office_core/SKILL.md)
 
+## Runnable 3D template
+
+Want the office to look like the reference, not just work like it? There is a standalone, runnable template in [`template/`](template/) — Vite + React + TypeScript + Three.js, built fresh from the reference screenshot. It recreates the isometric office + Mess + parking + roads look, with WASD Jelajah, employee click-to-chat, and a placeholder RENCANA approval card. See [`template/README.md`](template/README.md) for how to run it and [`template/TECHNOLOGY.md`](template/TECHNOLOGY.md) for the technology behind it. No credentials are needed to run it; posting and AI reasoning are placeholders you fill in yourself.
+
 ## Use it
 
 1. Copy this repo's skill into your Muse skills folder, or paste the starter prompt below to your Muse.
